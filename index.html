@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Gaming DNS Studio — بهترین DNS برای پابجی و گیم</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js (برای نمودار تست پینگ) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- style -->
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="description" content="Gaming DNS Studio — تست، مقایسه و تولید کانفیگ DNS مخصوص گیمینگ (PUBG، PS/Xbox، PC، موبایل).">
+</head>
+<body>
+  <!-- particle bg canvas -->
+  <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 34 L24 8 L42 34 Z"></path></svg>
+        <div>
+          <h1>Gaming DNS Studio</h1>
+          <p class="tagline">کمترین پینگ — بهترین تجربهٔ پابجی و بازی‌های آنلاین</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input id="searchInput" placeholder="جستجو: نام DNS یا برچسب..." />
+        </div>
+
+        <div class="controls">
+          <button id="themeToggle" class="icon-btn" title="تغییر تم">
+            🌙
+          </button>
+          <button id="refreshAll" class="btn">تست همه</button>
+          <button id="openAdvanced" class="btn ghost">پیشرفته</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <aside class="left-panel">
+        <section class="card">
+          <h3>فیلتر و مرتب‌سازی</h3>
+          <div class="form-row">
+            <label>کشور / منطقه</label>
+            <select id="regionFilter">
+              <option value="">همه</option>
+              <option value="global">Global/Anycast</option>
+              <option value="iran">ایران (نزدیک)</option>
+              <option value="europe">Europe</option>
+              <option value="asia">Asia</option>
+              <option value="us">USA</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>ترتیب بر اساس</label>
+            <select id="sortBy">
+              <option value="name">نام (A→Z)</option>
+              <option value="ping">Ping (کم به زیاد)</option>
+              <option value="privacy">حریم خصوصی</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>نمایش دسته‌ها</label>
+            <div class="chips" id="categoryChips">
+              <button class="chip active" data-cat="">همه</button>
+              <button class="chip" data-cat="public">عمومی</button>
+              <button class="chip" data-cat="adblock">مسدودکننده تبلیغات</button>
+              <button class="chip" data-cat="secure">امن (DNSSEC)</button>
+              <button class="chip" data-cat="custom">قابل شخصی‌سازی</button>
+            </div>
+          </div>
+
+          <div class="favorites">
+            <h4>انتخاب‌ها (Favorites)</h4>
+            <ul id="favList"></ul>
+            <div class="fav-actions">
+              <button id="exportFav" class="btn small">دانلود CSV</button>
+              <button id="clearFav" class="btn small ghost">پاک کردن</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card about">
+          <h3>راهنما سریع</h3>
+          <ol>
+            <li>یک DNS انتخاب کن، <em>تست</em> رو بزن.</li>
+            <li>نمودار زمان پاسخ براش نمایش داده میشه.</li>
+            <li>می‌تونی کانفیگ (Windows/Android/OpenWRT) دانلود کنی.</li>
+          </ol>
+        </section>
+      </aside>
+
+      <section class="center-panel">
+        <div class="grid-toolbar">
+          <div id="resultCount">— DNS</div>
+          <div class="grid-actions">
+            <button id="toggleCompact" class="btn small ghost">Compact</button>
+          </div>
+        </div>
+
+        <div id="providersGrid" class="providers-grid"></div>
+      </section>
+
+      <aside class="right-panel">
+        <section class="card panel-stats">
+          <h3>نتیجه تست</h3>
+          <div id="selectedTitle" class="muted">هیچ DNS انتخاب نشده</div>
+
+          <div class="ping-card">
+            <div class="ping-value" id="pingValue">— ms</div>
+            <div class="ping-meta muted" id="pingMeta">آخرین تست: —</div>
+            <canvas id="pingChart" width="300" height="150"></canvas>
+          </div>
+
+          <div class="actions-vertical">
+            <button id="copyDns" class="btn">کپی DNS</button>
+            <button id="genWindows" class="btn">خروجی Windows</button>
+            <button id="genAndroid" class="btn">خروجی Android</button>
+            <button id="genOpenWrt" class="btn">خروجی Router (OpenWRT)</button>
+            <button id="addFav" class="btn ghost">اضافه به Favorites</button>
+          </div>
+        </section>
+
+        <section class="card advanced-card" hidden id="advancedPanel">
+          <h3>گزینه‌های پیشرفته</h3>
+          <div class="form-row">
+            <label>ارسال تست به سرور (پیشنهادی)</label>
+            <input id="backendUrl" placeholder="https://your-worker.example/run-doh" />
+          </div>
+          <div class="form-row">
+            <label>حالت DoH fallback</label>
+            <select id="dohMode">
+              <option value="browser">مرورگر (سریع، تقریبی)</option>
+              <option value="server">سرور (دقیق‌تر، نیاز به backend)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <button id="downloadAllProviders" class="btn">دانلود providers.json</button>
+            <button id="importProviders" class="btn ghost">بارگذاری فایل providers جدید</button>
+            <input id="fileInput" type="file" accept=".json" style="display:none" />
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <small>نسخهٔ پیشرفته — آمادهٔ انتشار روی GitHub Pages · منابع: Cloudflare / Google / Quad9 / NextDNS / AdGuard</small>
+    </footer>
+  </div>
+
+  <!-- main script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
