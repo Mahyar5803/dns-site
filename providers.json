@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Cloudflare (1.1.1.1)",
+    "description": "سرور عمومی با تاخیر کم و حریم خصوصی بالا — پشتیبانی از DoH/DoT",
+    "ipv4": "1.1.1.1, 1.0.0.1",
+    "doh": "https://cloudflare-dns.com/dns-query",
+    "category": "public",
+    "region": "global"
+  },
+  {
+    "name": "Google Public DNS",
+    "description": "قابل اعتماد و گسترده — مرجع تست",
+    "ipv4": "8.8.8.8, 8.8.4.4",
+    "doh": "https://dns.google/resolve",
+    "category": "public",
+    "region": "global"
+  },
+  {
+    "name": "Quad9 (امن)",
+    "description": "تمرکز بر امنیت و مسدودسازی دامنه‌های مخرب",
+    "ipv4": "9.9.9.9",
+    "doh": "https://dns.quad9.net/dns-query",
+    "category": "secure",
+    "region": "global"
+  },
+  {
+    "name": "AdGuard DNS (Adblock)",
+    "description": "مسدودسازی تبلیغات و ردیاب‌ها — مناسب گیمینگ بدون تبلیغات مزاحم",
+    "ipv4": "94.140.14.14, 94.140.15.15",
+    "doh": "https://dns.adguard.com/dns-query",
+    "category": "adblock",
+    "region": "global"
+  },
+  {
+    "name": "NextDNS (قابل شخصی‌سازی)",
+    "description": "پروفایل‌های قابل تنظیم؛ مناسب برای کاربران حرفه‌ای و خانواده",
+    "ipv4": "45.90.28.0",
+    "doh": "https://dns.nextdns.io",
+    "category": "custom",
+    "region": "global"
+  },
+  {
+    "name": "Cloudflare (1.1.1.1 - Europe Anycast)",
+    "description": "Anycast نزدیک به اروپا (اگر اروپا میزبان سرور بازی است)",
+    "ipv4": "1.1.1.1",
+    "doh": "https://cloudflare-dns.com/dns-query",
+    "category": "public",
+    "region": "europe"
+  },
+  {
+    "name": "ISP Local (مثال ایرانسل)",
+    "description": "سرور نزدیک به کاربر — برای برخی اپراتورها پینگ بهتر می‌دهد (نمونه)",
+    "ipv4": "10.10.10.10",
+    "doh": "",
+    "category": "public",
+    "region": "iran"
+  }
+]
