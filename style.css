@@ -1,0 +1,86 @@
+/* ===================================================================
+   Gaming DNS Studio — style.css
+   Modern glass UI, responsive grid, animations
+   =================================================================== */
+
+:root{
+  --bg-1: #071027;
+  --bg-2: #08182a;
+  --card: rgba(255,255,255,0.04);
+  --muted: rgba(230,238,246,0.6);
+  --accent: linear-gradient(90deg,#7c3aed,#06b6d4);
+  --accent-color: #7c3aed;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+  --success: #10b981;
+  --danger: #ef4444;
+  font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.07), transparent 5%), linear-gradient(180deg,var(--bg-1),var(--bg-2));-webkit-font-smoothing:antialiased}
+.particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55}
+.app-shell{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:26px}
+.app-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;color:rgba(255,255,255,0.9)}
+.brand h1{margin:0;font-size:1.15rem}
+.tagline{margin:0;color:var(--muted);font-size:0.85rem}
+
+/* header actions */
+.header-actions{display:flex;align-items:center;gap:12px}
+.search-wrap input{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:inherit;min-width:260px}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer;transition:all .18s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+.btn.primary{background:var(--accent);color:white}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04)}
+.icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.02);padding:8px;border-radius:10px;cursor:pointer}
+
+/* layout */
+.app-main{display:grid;grid-template-columns:320px 1fr 360px;gap:18px;align-items:start}
+.left-panel .card, .right-panel .card, .center-panel .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));border-radius:14px;padding:14px;box-shadow:0 8px 32px rgba(2,6,23,0.55)}
+.card h3{margin:0 0 8px 0}
+.form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.form-row label{font-size:0.85rem;color:var(--muted)}
+.form-row input, .form-row select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:transparent;cursor:pointer;color:var(--muted)}
+.chip.active{background:linear-gradient(90deg,#7c3aed66,#06b6d466);color:white}
+
+/* providers grid */
+.grid-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.providers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.provider-card{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px;transition:transform .18s}
+.provider-card:hover{transform:translateY(-6px)}
+.provider-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.provider-meta{font-size:0.86rem;color:var(--muted)}
+.provider-actions{display:flex;gap:8px;margin-top:6px}
+.small{padding:6px 8px;font-size:0.86rem;border-radius:8px}
+
+/* right panel stats */
+.ping-card{margin-top:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center}
+.ping-value{font-size:2.4rem;font-weight:700}
+.ping-meta{color:var(--muted);font-size:0.85rem;margin-top:6px}
+.actions-vertical{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+
+/* favorites */
+.favorites ul{list-style:none;padding:0;margin:8px 0}
+.favorites li{display:flex;justify-content:space-between;padding:6px;border-radius:8px;background:rgba(255,255,255,0.01);margin-bottom:6px}
+
+/* responsive */
+@media (max-width:1100px){
+  .app-main{grid-template-columns:1fr;gap:12px}
+  .left-panel{order:2}
+  .right-panel{order:3}
+}
+
+/* small helpers */
+.muted{color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* compact mode */
+.compact .providers-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
